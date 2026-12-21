@@ -128,12 +128,13 @@ def main() -> None:
     log.info("Train: %d filas (%s a %s) | Test: %d filas (%s a %s)",
              len(train), train["fecha"].min().date(), train["fecha"].max().date(),
              len(test), test["fecha"].min().date(), test["fecha"].max().date())
+    confirmados = test["estado"] == "C"     # para medir el error solo con datos confirmados
 
     resultados = {
         "configuracion": {
             "test_desde": settings.TEST_DESDE, "filas_train": len(train), "filas_test": len(test),
             "paises": sorted(df["pais"].unique().tolist()), "validacion": "TimeSeriesSplit(n_splits=5)",
-            "metrica_seleccion": "MAE en validación cruzada",
+            "metrica_seleccion": "MAE en validación cruzada","filas_test_confirmadas": int(confirmados.sum()),
         },
         "modelos": {},
     }
@@ -145,7 +146,8 @@ def main() -> None:
     for nombre in ["baseline_persistencia", "baseline_estacional"]:
         col = f"pred_{nombre}"
         resultados["modelos"][nombre] = {"test": metricas(test["target"], test[col]),
-                                         "test_por_pais": metricas_por_pais(test, col)}
+                "test_solo_confirmados": metricas(test.loc[confirmados, "target"],test.loc[confirmados, col]),
+                "test_por_pais": metricas_por_pais(test, col)}
         log.info("%-28s | test MAE %8.1f", nombre, resultados["modelos"][nombre]["test"]["MAE"])
 
     # ------------------------------------------------ Modelos con GridSearchCV
@@ -169,6 +171,7 @@ def main() -> None:
                 "cv_MAE": round(float(-busqueda.best_score_), 2),
                 "train": metricas(train["target"], mejor.predict(train[columnas])),
                 "test": metricas(test["target"], test[col]),
+                "test_solo_confirmados": metricas(test.loc[confirmados, "target"], test.loc[confirmados, col]),
                 "test_por_pais": metricas_por_pais(test, col),
                 "importancia_variables": importancias(mejor),
             }
