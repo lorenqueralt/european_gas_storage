@@ -51,9 +51,8 @@ Open-Meteo ─┘                    │
 │   ├── models.py            # esquema de la base (ORM)
 │   ├── load.py
 │   └── train.py
-├── notebooks/
-│   └── ejecutar_pipeline_colab.ipynb
 ├── reports/                 # métricas, predicciones y gráfico
+├── Trabajo_final_DSII_European_Gas_Storage.ipynb   # ejecución en Google Colab
 ├── run_pipeline.py          # ejecuta todo el pipeline
 ├── requirements.txt
 └── .env.example
@@ -99,7 +98,7 @@ python -m src.train
 
 La ejecución completa tarda entre 10 y 15 minutos, la mayor parte en el entrenamiento.
 
-También se puede correr en Google Colab con el notebook `notebooks/ejecutar_pipeline_colab.ipynb`, guardando la API key en los Secrets de Colab con el nombre `AGSI_KEY`.
+También se puede correr en Google Colab con el notebook `Trabajo_final_DSII_European_Gas_Storage.ipynb`, guardando la API key en los Secrets de Colab con el nombre `AGSI_KEY`.
 
 ## Modelado
 
@@ -132,7 +131,7 @@ Principales observaciones:
 - La extracción del día anterior es la variable más importante. Sin ella, ningún modelo supera a la persistencia, lo que indica que la extracción depende también de factores operativos y de mercado que no están en los datos.
 - Sin memoria, la temperatura y los grados-día de calefacción son las variables con más peso.
 - La mejora sobre la persistencia se da principalmente en Alemania, Francia e Italia. En Austria y Países Bajos el modelo casi no mejora.
-- En Italia, los días con datos estimados por AGSI (estado E) tienen el doble de error que los confirmados. Entre enero y marzo de 2025 todos los datos son estimados y la serie tiene un comportamiento poco realista, por lo que parte del error proviene de la calidad del dato.
+- En Italia, los días con datos estimados por AGSI (estado E) tienen el doble de error que los confirmados. Entre enero y marzo de 2025 todos los datos son estimados y la serie tiene un comportamiento poco realista, por lo que parte del error proviene de la calidad del dato. Considerando solo los días con datos confirmados, el MAE del modelo final baja a 97.9 GWh/d.
 
 ## Limitaciones y mejoras futuras
 
