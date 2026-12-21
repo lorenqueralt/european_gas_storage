@@ -40,7 +40,8 @@ def guardar_json(datos, ruta) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(datos, f, ensure_ascii=False)
-    log.info("Guardado %s (%d registros)", ruta.relative_to(settings.ROOT), len(datos))
+      n = len(datos["time"]) if isinstance(datos, dict) else len(datos)
+    log.info("Guardado %s (%d registros)", ruta.relative_to(settings.ROOT), n)
 
 
 def descargar_agsi(sesion, pais: str) -> list:
