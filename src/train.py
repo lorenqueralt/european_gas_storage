@@ -50,7 +50,7 @@ ESTIMADORES = {
     "ridge": (Ridge(), {"modelo__alpha": [0.1, 1, 10, 100]}),
     "random_forest": (
         RandomForestRegressor(n_estimators=100, random_state=settings.RANDOM_STATE, n_jobs=-1),
-        {"modelo__max_depth": [12, None], "modelo__min_samples_leaf": [1, 10]},
+        {"modelo__max_depth": [8, 16, None], "modelo__min_samples_leaf": [10, 50]},
     ),
 }
 
