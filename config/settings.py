@@ -31,3 +31,7 @@ CIUDADES = {
     "NL": ("Ámsterdam", 52.37, 4.90),
     "AT": ("Viena", 48.21, 16.37),
 }
+
+# Modelado
+TEST_DESDE = os.getenv("TEST_DESDE", "2025-01-01")   # train: antes de esta fecha; test: desde esta fecha
+RANDOM_STATE = 42
