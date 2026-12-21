@@ -1,0 +1,318 @@
+{
+  "configuracion": {
+    "test_desde": "2025-01-01",
+    "filas_train": 23710,
+    "filas_test": 3495,
+    "paises": [
+      "AT",
+      "DE",
+      "FR",
+      "IT",
+      "NL"
+    ],
+    "validacion": "TimeSeriesSplit(n_splits=5)",
+    "metrica_seleccion": "MAE en validación cruzada",
+    "filas_test_confirmadas": 3134
+  },
+  "modelos": {
+    "baseline_persistencia": {
+      "test": {
+        "MAE": 126.16,
+        "RMSE": 209.29,
+        "R2": 0.902
+      },
+      "test_solo_confirmados": {
+        "MAE": 119.29,
+        "RMSE": 183.11,
+        "R2": 0.92
+      },
+      "test_por_pais": {
+        "AT": {
+          "MAE": 77.84,
+          "RMSE": 105.5,
+          "R2": 0.889
+        },
+        "DE": {
+          "MAE": 245.12,
+          "RMSE": 368.85,
+          "R2": 0.87
+        },
+        "FR": {
+          "MAE": 120.36,
+          "RMSE": 158.84,
+          "R2": 0.934
+        },
+        "IT": {
+          "MAE": 107.06,
+          "RMSE": 187.8,
+          "R2": 0.909
+        },
+        "NL": {
+          "MAE": 80.42,
+          "RMSE": 106.44,
+          "R2": 0.962
+        }
+      }
+    },
+    "baseline_estacional": {
+      "test": {
+        "MAE": 234.72,
+        "RMSE": 355.1,
+        "R2": 0.717
+      },
+      "test_solo_confirmados": {
+        "MAE": 225.82,
+        "RMSE": 342.73,
+        "R2": 0.721
+      },
+      "test_por_pais": {
+        "AT": {
+          "MAE": 131.08,
+          "RMSE": 166.24,
+          "R2": 0.724
+        },
+        "DE": {
+          "MAE": 427.53,
+          "RMSE": 617.77,
+          "R2": 0.635
+        },
+        "FR": {
+          "MAE": 265.33,
+          "RMSE": 338.89,
+          "R2": 0.698
+        },
+        "IT": {
+          "MAE": 175.8,
+          "RMSE": 235.19,
+          "R2": 0.857
+        },
+        "NL": {
+          "MAE": 173.84,
+          "RMSE": 225.91,
+          "R2": 0.83
+        }
+      }
+    },
+    "A_sin_memoria__ridge": {
+      "mejores_parametros": {
+        "modelo__alpha": 0.1
+      },
+      "cv_MAE": 256.76,
+      "train": {
+        "MAE": 242.31,
+        "RMSE": 323.01,
+        "R2": 0.724
+      },
+      "test": {
+        "MAE": 236.88,
+        "RMSE": 338.56,
+        "R2": 0.743
+      },
+      "test_solo_confirmados": {
+        "MAE": 232.45,
+        "RMSE": 331.23,
+        "R2": 0.74
+      },
+      "test_por_pais": {
+        "AT": {
+          "MAE": 272.78,
+          "RMSE": 307.04,
+          "R2": 0.06
+        },
+        "DE": {
+          "MAE": 369.02,
+          "RMSE": 563.76,
+          "R2": 0.696
+        },
+        "FR": {
+          "MAE": 208.47,
+          "RMSE": 271.46,
+          "R2": 0.806
+        },
+        "IT": {
+          "MAE": 184.08,
+          "RMSE": 229.08,
+          "R2": 0.864
+        },
+        "NL": {
+          "MAE": 150.05,
+          "RMSE": 186.72,
+          "R2": 0.884
+        }
+      },
+      "importancia_variables": {}
+    },
+    "A_sin_memoria__random_forest": {
+      "mejores_parametros": {
+        "modelo__max_depth": null,
+        "modelo__min_samples_leaf": 10
+      },
+      "cv_MAE": 210.32,
+      "train": {
+        "MAE": 113.42,
+        "RMSE": 170.71,
+        "R2": 0.923
+      },
+      "test": {
+        "MAE": 195.12,
+        "RMSE": 273.38,
+        "R2": 0.832
+      },
+      "test_solo_confirmados": {
+        "MAE": 189.92,
+        "RMSE": 264.74,
+        "R2": 0.834
+      },
+      "test_por_pais": {
+        "AT": {
+          "MAE": 113.52,
+          "RMSE": 148.61,
+          "R2": 0.78
+        },
+        "DE": {
+          "MAE": 325.76,
+          "RMSE": 438.17,
+          "R2": 0.816
+        },
+        "FR": {
+          "MAE": 218.69,
+          "RMSE": 270.22,
+          "R2": 0.808
+        },
+        "IT": {
+          "MAE": 167.23,
+          "RMSE": 226.22,
+          "R2": 0.868
+        },
+        "NL": {
+          "MAE": 150.42,
+          "RMSE": 188.15,
+          "R2": 0.882
+        }
+      },
+      "importancia_variables": {
+        "num__temp_media": 0.3678,
+        "num__hdd": 0.3027,
+        "num__capacidad_lag1": 0.1139,
+        "num__llenado_pct_lag1": 0.0424,
+        "num__hdd_media_3d_previos": 0.0423,
+        "cat__mes_4": 0.0233,
+        "num__temp_max": 0.0225,
+        "num__gas_almacenado_lag1": 0.0139,
+        "cat__mes_5": 0.0108,
+        "cat__pais_DE": 0.0102
+      }
+    },
+    "B_con_memoria__ridge": {
+      "mejores_parametros": {
+        "modelo__alpha": 0.1
+      },
+      "cv_MAE": 99.61,
+      "train": {
+        "MAE": 94.68,
+        "RMSE": 150.05,
+        "R2": 0.94
+      },
+      "test": {
+        "MAE": 103.96,
+        "RMSE": 172.27,
+        "R2": 0.933
+      },
+      "test_solo_confirmados": {
+        "MAE": 97.86,
+        "RMSE": 148.18,
+        "R2": 0.948
+      },
+      "test_por_pais": {
+        "AT": {
+          "MAE": 73.21,
+          "RMSE": 98.0,
+          "R2": 0.904
+        },
+        "DE": {
+          "MAE": 192.31,
+          "RMSE": 306.07,
+          "R2": 0.91
+        },
+        "FR": {
+          "MAE": 91.09,
+          "RMSE": 119.81,
+          "R2": 0.962
+        },
+        "IT": {
+          "MAE": 83.15,
+          "RMSE": 143.39,
+          "R2": 0.947
+        },
+        "NL": {
+          "MAE": 80.02,
+          "RMSE": 100.96,
+          "R2": 0.966
+        }
+      },
+      "importancia_variables": {}
+    },
+    "B_con_memoria__random_forest": {
+      "mejores_parametros": {
+        "modelo__max_depth": 16,
+        "modelo__min_samples_leaf": 10
+      },
+      "cv_MAE": 101.41,
+      "train": {
+        "MAE": 70.68,
+        "RMSE": 119.84,
+        "R2": 0.962
+      },
+      "test": {
+        "MAE": 99.49,
+        "RMSE": 163.74,
+        "R2": 0.94
+      },
+      "test_solo_confirmados": {
+        "MAE": 94.18,
+        "RMSE": 145.19,
+        "R2": 0.95
+      },
+      "test_por_pais": {
+        "AT": {
+          "MAE": 63.39,
+          "RMSE": 86.75,
+          "R2": 0.925
+        },
+        "DE": {
+          "MAE": 183.21,
+          "RMSE": 284.35,
+          "R2": 0.923
+        },
+        "FR": {
+          "MAE": 96.07,
+          "RMSE": 125.04,
+          "R2": 0.959
+        },
+        "IT": {
+          "MAE": 80.12,
+          "RMSE": 143.96,
+          "R2": 0.946
+        },
+        "NL": {
+          "MAE": 74.65,
+          "RMSE": 96.57,
+          "R2": 0.969
+        }
+      },
+      "importancia_variables": {
+        "num__target_lag1": 0.9516,
+        "cat__dia_semana_1": 0.0135,
+        "num__temp_max": 0.0056,
+        "cat__dia_semana_6": 0.005,
+        "num__target_lag7": 0.0037,
+        "num__capacidad_lag1": 0.0036,
+        "num__target_media_7d_previos": 0.0031,
+        "num__hdd_media_3d_previos": 0.0023,
+        "num__temp_media": 0.0018,
+        "num__hdd": 0.0018
+      }
+    }
+  },
+  "modelo_final": "B_con_memoria__ridge"
+}
